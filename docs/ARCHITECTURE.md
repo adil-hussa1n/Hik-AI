@@ -1,4 +1,4 @@
-# HIK-AI â€” System Architecture
+# HIK-AI - System Architecture
 
 HIK-AI is a local-first, modular AI surveillance platform built to augment existing Hikvision CCTV systems without modifying or interrupting DVR/NVR recording.
 

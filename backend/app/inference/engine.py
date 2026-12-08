@@ -24,6 +24,7 @@ SECURITY_CLASS_MAP: dict[int, str] = {
     14: "bird",
     15: "cat",
     16: "dog",
+    43: "knife",
 }
 
 BackendType = Literal["openvino", "onnx", "pytorch"]

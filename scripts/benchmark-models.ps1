@@ -1,4 +1,4 @@
-# HIK-AI â€” Run YOLO26 Hardware Benchmarks
+# HIK-AI - Run YOLO26 Hardware Benchmarks
 param(
     [string]$VideoPath = "",
     [int]$ImgSz = 640,

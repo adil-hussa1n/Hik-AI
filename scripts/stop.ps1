@@ -1,4 +1,4 @@
-# HIK-AI â€” Graceful Stop Script
+# HIK-AI - Graceful Stop Script
 $RootDir = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $PidFile = Join-Path $RootDir "storage\hik_ai.pids.json"
 

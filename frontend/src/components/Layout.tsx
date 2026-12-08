@@ -118,7 +118,7 @@ export function Layout() {
               <Menu className="w-5 h-5" />
             </button>
             <span className="text-xs text-slate-400 hidden sm:inline">
-              Local-First Hikvision AI Surveillance â€¢ Asia/Dhaka
+              Local-First Hikvision AI Surveillance * Asia/Dhaka
             </span>
           </div>
           {recentAlerts.length > 0 && (

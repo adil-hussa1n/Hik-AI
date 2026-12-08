@@ -1,4 +1,4 @@
-# HIK-AI â€” Environment & Hardware Inspection Report
+# HIK-AI - Environment & Hardware Inspection Report
 
 Inspected on: `2026-12-07`
 Workspace: `f:\GITHUB\Hik-Ai`

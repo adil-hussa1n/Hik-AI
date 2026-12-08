@@ -15,7 +15,7 @@ HIK-AI operates strictly as a **read-only RTSP consumer**. Your existing Hikvisi
    - Ensure **RTSP** is enabled (default port `554`).
    - Optionally enable **ONVIF** if using WS-Discovery.
 3. Go to **Configuration -> System -> User Management**:
-   - Create a dedicated user (e.g. `hik_ai_view`) with **Operator** or **Remote Live View** permissions only â€” do not grant system configuration or storage formatting rights.
+   - Create a dedicated user (e.g. `hik_ai_view`) with **Operator** or **Remote Live View** permissions only - do not grant system configuration or storage formatting rights.
 
 ## 3. Hikvision RTSP Channel Mapping
 

@@ -1,4 +1,4 @@
-# HIK-AI â€” Windows Setup Script (keeps caches & venv on workspace drive)
+# HIK-AI - Windows Setup Script (keeps caches & venv on workspace drive)
 $ErrorActionPreference = "Stop"
 $RootDir = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 Set-Location $RootDir

@@ -98,7 +98,7 @@ export function OverviewPage() {
 
       {/* Middle Row: Hardware & Camera Health */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div className="bg-[#0b1120] border border-slate-800/80 rounded-xl p-5">
+        <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-sm font-semibold text-white flex items-center gap-2">
               <Activity className="w-4 h-4 text-emerald-400" /> Host Hardware Utilization
@@ -130,7 +130,7 @@ export function OverviewPage() {
           )}
         </div>
 
-        <div className="lg:col-span-2 bg-[#0b1120] border border-slate-800/80 rounded-xl p-5">
+        <div className="lg:col-span-2 bg-zinc-950 border border-zinc-800/90 rounded-xl p-5">
           <h2 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-sky-400" /> Camera Health & Pipeline Status
           </h2>
@@ -141,7 +141,7 @@ export function OverviewPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
-                <thead className="text-slate-400 border-b border-slate-800">
+                <thead className="text-slate-400 border-b border-zinc-800/90">
                   <tr>
                     <th className="py-2 pr-3">Camera</th>
                     <th className="py-2 pr-3">Status</th>
@@ -191,14 +191,14 @@ export function OverviewPage() {
       </div>
 
       {/* Recent Security Events */}
-      <div className="bg-[#0b1120] border border-slate-800/80 rounded-xl p-5">
+      <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-5">
         <h2 className="text-sm font-semibold text-white mb-3">Recent Security Events</h2>
         {recentEvents.length === 0 ? (
           <div className="text-xs text-slate-400 py-6 text-center">No security events recorded yet.</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
             {recentEvents.map((ev) => (
-              <div key={ev.id} className="p-3 rounded-lg bg-slate-900/70 border border-slate-800 text-xs space-y-1">
+              <div key={ev.id} className="p-3 rounded-lg bg-zinc-900/70 border border-zinc-800/90 text-xs space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-white">{ev.event_type.replace("_", " ")}</span>
                   <span className="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 text-[10px]">
@@ -223,13 +223,13 @@ export function OverviewPage() {
 
 function StatCard({ label, value, sub, icon }: { label: string; value: string; sub: string; icon: React.ReactNode }) {
   return (
-    <div className="bg-[#0b1120] border border-slate-800/80 rounded-xl p-4 flex items-start justify-between">
+    <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-4 flex items-start justify-between">
       <div>
         <div className="text-xs text-slate-400">{label}</div>
         <div className="text-2xl font-semibold text-white mt-1">{value}</div>
         <div className="text-[11px] text-slate-500 mt-1">{sub}</div>
       </div>
-      <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">{icon}</div>
+      <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800/90">{icon}</div>
     </div>
   );
 }

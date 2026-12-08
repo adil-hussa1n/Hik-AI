@@ -21,7 +21,7 @@ export function TrainingPage() {
           Transfer learning on curated local CCTV datasets (never uploads private footage to cloud automatically)
         </p>
       </div>
-      <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-5 text-xs space-y-3 text-slate-300">
+      <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-5 text-xs space-y-3 text-slate-300">
         <p>
           Start with pretrained <code>yolo26s</code> OpenVINO inference, review real false alarms, export your labeled dataset, and run{" "}
           <code>python ai/training/finetune.py --data &lt;data.yaml&gt; --model yolo26s.pt --epochs 30</code>.
@@ -31,7 +31,7 @@ export function TrainingPage() {
           <div className="text-slate-500">No custom fine-tuning runs started yet.</div>
         ) : (
           runs.map((r) => (
-            <div key={r.id} className="p-2.5 rounded bg-slate-900 border border-slate-800 flex justify-between">
+            <div key={r.id} className="p-2.5 rounded bg-zinc-900 border border-zinc-800/90 flex justify-between">
               <span>
                 #{r.id} • {r.base_model} ({r.epochs} epochs)
               </span>
@@ -71,7 +71,7 @@ export function EvaluationPage() {
           Measured Precision, Recall, F1, mAP50, mAP50-95, and false positives per camera-hour on unseen CCTV splits
         </p>
       </div>
-      <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-5 text-xs">
+      <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-5 text-xs">
         {evals.length === 0 ? (
           <div className="text-slate-400 flex items-center gap-2">
             <Sliders className="w-4 h-4 text-sky-400" />
@@ -79,7 +79,7 @@ export function EvaluationPage() {
           </div>
         ) : (
           <table className="w-full text-left">
-            <thead className="text-slate-400 border-b border-slate-800">
+            <thead className="text-slate-400 border-b border-zinc-800/90">
               <tr>
                 <th className="py-2">Precision</th>
                 <th className="py-2">Recall</th>
@@ -91,7 +91,7 @@ export function EvaluationPage() {
             </thead>
             <tbody>
               {evals.map((e) => (
-                <tr key={e.id} className="border-t border-slate-800/60">
+                <tr key={e.id} className="border-t border-zinc-800/90/60">
                   <td className="py-2">{e.precision}</td>
                   <td className="py-2">{e.recall}</td>
                   <td className="py-2">{e.f1_score}</td>
@@ -123,7 +123,7 @@ export function SystemHealthPage() {
       </div>
       {health && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-5 space-y-2">
+          <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-5 space-y-2">
             <div className="text-sm font-semibold text-white flex items-center gap-2">
               <Activity className="w-4 h-4 text-emerald-400" /> Host Compute
             </div>
@@ -132,7 +132,7 @@ export function SystemHealthPage() {
             <div>RAM: {health.ram_used_gb} / {health.ram_total_gb} GB ({health.ram_percent}%)</div>
             <div>Backend Process RAM: {health.process_ram_mb} MB</div>
           </div>
-          <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-5 space-y-2">
+          <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-5 space-y-2">
             <div className="text-sm font-semibold text-white flex items-center gap-2">
               <Database className="w-4 h-4 text-sky-400" /> Storage & Database
             </div>
@@ -164,14 +164,14 @@ export function SecurityPage() {
           Argon2id auth, Windows Credential Manager vault, zero RTSP public exposure, and immutable audit trail
         </p>
       </div>
-      <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-5 space-y-3 text-xs">
+      <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-5 space-y-3 text-xs">
         <div className="flex items-center gap-2 text-emerald-300 font-medium">
           <Lock className="w-4 h-4" />
           All camera passwords are encrypted in Windows Credential Manager and redacted from logs & APIs.
         </div>
         <div className="overflow-x-auto pt-2">
           <table className="w-full text-left">
-            <thead className="text-slate-400 border-b border-slate-800">
+            <thead className="text-slate-400 border-b border-zinc-800/90">
               <tr>
                 <th className="py-2">Time</th>
                 <th className="py-2">Action</th>
@@ -225,7 +225,7 @@ export function SettingsPage() {
         <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 text-xs">{backupMsg}</div>
       )}
 
-      <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-5 space-y-4 text-xs">
+      <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-5 space-y-4 text-xs">
         <div className="flex flex-wrap gap-3">
           <button
             onClick={() => backupMutation.mutate()}
@@ -240,7 +240,7 @@ export function SettingsPage() {
             Run Evidence Retention Cleanup
           </button>
         </div>
-        <pre className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 overflow-x-auto">
+        <pre className="p-3 rounded-lg bg-slate-950 border border-zinc-800/90 text-slate-300 overflow-x-auto">
           {JSON.stringify(settings ?? {}, null, 2)}
         </pre>
       </div>

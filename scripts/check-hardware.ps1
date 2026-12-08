@@ -1,4 +1,4 @@
-# HIK-AI â€” Hardware & Prerequisites Check
+# HIK-AI - Hardware & Prerequisites Check
 $ErrorActionPreference = "Continue"
 Write-Host "=== HIK-AI Hardware & Environment Check ===" -ForegroundColor Cyan
 

@@ -124,7 +124,7 @@ class SecurityRuleEvaluator:
                 "zone_id": None,
                 "target_classes": ["person"],
                 "min_confidence": camera_conf,
-                "min_frames_persist": 3,
+                "min_frames_persist": 5,
                 "loiter_seconds": 15.0,
                 "cooldown_seconds": 30,
                 "severity": "high",
@@ -254,5 +254,74 @@ class SecurityRuleEvaluator:
                                 )
                     else:
                         trk.zone_enter_ts.pop(zone["id"], None)
+
+        # Objective threat heuristics: sharp-object detection, rapid approach, and close-proximity altercation
+        person_tracks = [t for t in tracks if t.class_name == "person" and t.hits >= 3 and t.confidence >= camera_conf]
+        for trk in tracks:
+            if trk.class_name == "knife" and trk.hits >= 2 and trk.confidence >= max(0.42, camera_conf):
+                if self._can_fire(camera_id, "threat:knife", trk.track_id, 30, now_ts):
+                    triggers.append(
+                        RuleTrigger(
+                            event_type="weapon_detected",
+                            severity="critical",
+                            zone_id=None,
+                            zone_name="Monitored Area",
+                            track_id=trk.track_id,
+                            object_class="knife",
+                            confidence=trk.confidence,
+                            duration_seconds=round(trk.age_seconds, 1),
+                            is_uncertain=False,
+                            metadata={"note": "Sharp object / knife-like item detected; verify immediately"},
+                        )
+                    )
+
+        fast_persons: list[TrackedObject] = []
+        for trk in person_tracks:
+            if len(trk.centroid_history) >= 3:
+                p0 = trk.centroid_history[-3]
+                p2 = trk.centroid_history[-1]
+                disp = ((p2[0] - p0[0]) ** 2 + (p2[1] - p0[1]) ** 2) ** 0.5
+                if disp >= 0.14:
+                    fast_persons.append(trk)
+                    if self._can_fire(camera_id, "threat:rapid_approach", trk.track_id, 30, now_ts):
+                        triggers.append(
+                            RuleTrigger(
+                                event_type="rapid_approach",
+                                severity="high",
+                                zone_id=None,
+                                zone_name="Monitored Area",
+                                track_id=trk.track_id,
+                                object_class="person",
+                                confidence=trk.confidence,
+                                duration_seconds=round(trk.age_seconds, 1),
+                                is_uncertain=False,
+                                metadata={"displacement": round(disp, 3)},
+                            )
+                        )
+
+        if len(fast_persons) >= 2:
+            for i in range(len(fast_persons)):
+                for j in range(i + 1, len(fast_persons)):
+                    a, b = fast_persons[i].bbox_xyxy, fast_persons[j].bbox_xyxy
+                    ix1, iy1 = max(a[0], b[0]), max(a[1], b[1])
+                    ix2, iy2 = min(a[2], b[2]), min(a[3], b[3])
+                    inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
+                    if inter > 0.0:
+                        pair_key = f"{fast_persons[i].track_id}_{fast_persons[j].track_id}"
+                        if self._can_fire(camera_id, "threat:altercation", pair_key, 30, now_ts):
+                            triggers.append(
+                                RuleTrigger(
+                                    event_type="potential_altercation",
+                                    severity="critical",
+                                    zone_id=None,
+                                    zone_name="Monitored Area",
+                                    track_id=pair_key,
+                                    object_class="person",
+                                    confidence=min(fast_persons[i].confidence, fast_persons[j].confidence),
+                                    duration_seconds=round(fast_persons[i].age_seconds, 1),
+                                    is_uncertain=False,
+                                    metadata={"note": "Rapid multi-person close-proximity motion detected"},
+                                )
+                            )
 
         return triggers

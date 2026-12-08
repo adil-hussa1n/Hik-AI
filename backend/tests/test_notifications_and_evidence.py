@@ -69,7 +69,7 @@ def test_notification_formatting_and_cooldown():
         occurred_at=dt,
         timezone="Asia/Dhaka",
     )
-    assert "HIK-AI â€” SECURITY ALERT" in msg
+    assert "HIK-AI - SECURITY ALERT" in msg
     assert "Camera: Front Gate" in msg
     assert "Zone: Restricted Entrance" in msg
     assert "Confidence: 94%" in msg

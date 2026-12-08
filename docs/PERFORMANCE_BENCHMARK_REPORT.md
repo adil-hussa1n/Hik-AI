@@ -1,4 +1,4 @@
-# HIK-AI â€” Hardware Benchmark & Performance Report
+# HIK-AI - Hardware Benchmark & Performance Report
 
 Measured on: **HP Spectre x360 14** (`11th Gen Intel Core i7-1195G7 @ 2.90GHz`, 4C/8T, `Intel Iris Xe Graphics`, `16 GB RAM`, `Windows 11 Home`, `OpenVINO 2026.5.0`, `Ultralytics 8.4.230`).
 Source artifact: `storage/exports/benchmark_latest.json` (`imgsz=640`, `20` frames per run after warmup).

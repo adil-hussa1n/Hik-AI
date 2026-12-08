@@ -41,7 +41,7 @@ export function LoginPage() {
 
   return (
     <div className="min-h-screen bg-[#070b14] flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-[#0b1120] border border-slate-800 rounded-2xl p-7 shadow-2xl">
+      <div className="w-full max-w-md bg-zinc-950 border border-zinc-800/90 rounded-2xl p-7 shadow-2xl">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
             <Shield className="w-6 h-6 text-emerald-400" />
@@ -72,7 +72,7 @@ export function LoginPage() {
               required
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500"
             />
           </div>
 
@@ -84,7 +84,7 @@ export function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@local"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
           )}
@@ -99,7 +99,7 @@ export function LoginPage() {
               minLength={needsSetup ? 8 : 1}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500"
             />
           </div>
 
@@ -114,7 +114,7 @@ export function LoginPage() {
         </form>
 
         <p className="mt-5 text-[11px] text-slate-500 text-center">
-          Argon2id authentication â€¢ Localhost bound â€¢ Camera secrets stored in Windows Credential Manager
+          Argon2id authentication * Localhost bound * Camera secrets stored in Windows Credential Manager
         </p>
       </div>
     </div>

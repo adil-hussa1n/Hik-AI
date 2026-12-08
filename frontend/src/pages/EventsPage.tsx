@@ -67,13 +67,13 @@ export function EventsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search events, zones, notes..."
-            className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#0b1120] border border-slate-800 text-white"
+            className="w-full pl-9 pr-3 py-2 rounded-lg bg-zinc-950 border border-zinc-800/90 text-white"
           />
         </div>
         <select
           value={cameraId}
           onChange={(e) => setCameraId(e.target.value)}
-          className="px-3 py-2 rounded-lg bg-[#0b1120] border border-slate-800 text-white"
+          className="px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-800/90 text-white"
         >
           <option value="">All Cameras</option>
           {cameras.map((c) => (
@@ -85,7 +85,7 @@ export function EventsPage() {
         <select
           value={severity}
           onChange={(e) => setSeverity(e.target.value)}
-          className="px-3 py-2 rounded-lg bg-[#0b1120] border border-slate-800 text-white"
+          className="px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-800/90 text-white"
         >
           <option value="">All Severities</option>
           <option value="critical">Critical</option>
@@ -96,7 +96,7 @@ export function EventsPage() {
         <select
           value={reviewStatus}
           onChange={(e) => setReviewStatus(e.target.value)}
-          className="px-3 py-2 rounded-lg bg-[#0b1120] border border-slate-800 text-white"
+          className="px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-800/90 text-white"
         >
           <option value="">All Review States</option>
           <option value="unreviewed">Unreviewed</option>
@@ -109,7 +109,7 @@ export function EventsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className="lg:col-span-2 space-y-3">
           {events.length === 0 ? (
-            <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-10 text-center text-sm text-slate-400">
+            <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-10 text-center text-sm text-slate-400">
               No matching security events found.
             </div>
           ) : (
@@ -124,15 +124,15 @@ export function EventsPage() {
                   }}
                   className={`p-4 rounded-xl border cursor-pointer flex flex-col sm:flex-row gap-4 transition-colors ${
                     selectedEvent?.id === ev.id
-                      ? "bg-slate-900 border-emerald-500/50"
-                      : "bg-[#0b1120] border-slate-800 hover:border-slate-700"
+                      ? "bg-zinc-900 border-emerald-500/50"
+                      : "bg-zinc-950 border-zinc-800/90 hover:border-slate-700"
                   }`}
                 >
                   {thumb && thumb.evidence_type !== "video_clip" && (
                     <img
                       src={withAuthTokenUrl(thumb.url)}
                       alt={ev.event_uid}
-                      className="w-full sm:w-44 h-28 object-cover rounded-lg border border-slate-800 shrink-0"
+                      className="w-full sm:w-44 h-28 object-cover rounded-lg border border-zinc-800/90 shrink-0"
                     />
                   )}
                   <div className="flex-1 text-xs space-y-1.5">
@@ -157,7 +157,7 @@ export function EventsPage() {
         </div>
 
         {/* Inspector & Review Drawer */}
-        <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-5 space-y-4 h-fit">
+        <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-5 space-y-4 h-fit">
           {!selectedEvent ? (
             <div className="text-xs text-slate-400 text-center py-8">Select an event to inspect evidence and submit review.</div>
           ) : (
@@ -176,7 +176,7 @@ export function EventsPage() {
                     key={clip.id}
                     controls
                     src={withAuthTokenUrl(clip.url)}
-                    className="w-full rounded-lg border border-slate-800 bg-black"
+                    className="w-full rounded-lg border border-zinc-800/90 bg-black"
                   />
                 ))}
 
@@ -187,7 +187,7 @@ export function EventsPage() {
                     key={item.id}
                     href={withAuthTokenUrl(item.url)}
                     download
-                    className="flex items-center justify-between p-2 rounded bg-slate-900 border border-slate-800 hover:border-slate-600 text-slate-300"
+                    className="flex items-center justify-between p-2 rounded bg-zinc-900 border border-zinc-800/90 hover:border-slate-600 text-slate-300"
                   >
                     <span>{item.evidence_type}</span>
                     <Download className="w-3.5 h-3.5" />
@@ -201,7 +201,7 @@ export function EventsPage() {
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white"
+                  className="w-full p-2.5 rounded-lg bg-zinc-900 border border-slate-700 text-white"
                 />
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <button

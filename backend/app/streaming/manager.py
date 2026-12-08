@@ -432,20 +432,29 @@ class CameraStreamWorker:
 
                 from sqlalchemy import select
 
+                from app.cameras.credentials import get_credential_store
+
+                cred_store = get_credential_store()
                 cfgs = (await session.scalars(select(NotificationConfig))).all()
-                cfg_dicts = [
-                    {
-                        "channel": c.channel,
-                        "is_enabled": c.is_enabled,
-                        "send_snapshots": c.send_snapshots,
-                        "cooldown_seconds": c.cooldown_seconds,
-                        "min_severity": c.min_severity,
-                        "event_types": c.event_types,
-                        "camera_ids": c.camera_ids,
-                        "settings_json": c.settings_json,
-                    }
-                    for c in cfgs
-                ]
+                cfg_dicts = []
+                for c in cfgs:
+                    secret_token = ""
+                    if c.secret_ref:
+                        sec = cred_store.get_secret(c.secret_ref)
+                        secret_token = sec.password if sec else ""
+                    cfg_dicts.append(
+                        {
+                            "channel": c.channel,
+                            "is_enabled": c.is_enabled,
+                            "send_snapshots": c.send_snapshots,
+                            "cooldown_seconds": c.cooldown_seconds,
+                            "min_severity": c.min_severity,
+                            "event_types": c.event_types,
+                            "camera_ids": c.camera_ids,
+                            "settings_json": c.settings_json,
+                            "secret_token": secret_token,
+                        }
+                    )
                 msg_text = format_security_alert_message(
                     event_type=trig.event_type,
                     camera_name=self.cfg.name,

@@ -1,4 +1,4 @@
-# HIK-AI â€” Architectural Decision Log
+# HIK-AI - Architectural Decision Log
 
 ## ADR-001: Keep All Venvs, Caches, Models, and Storage on `F:` Drive
 - **Context**: Hardware inspection showed `C:` has only 11.30 GB free while `F:` has 161.77 GB free.

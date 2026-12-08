@@ -149,3 +149,26 @@ def test_nighttime_schedule_asia_dhaka():
     day_dt = datetime(2026, 12, 7, 13, 0, tzinfo=tz)
     assert is_schedule_active({"mode": "nighttime"}, "Asia/Dhaka", night_dt)
     assert not is_schedule_active({"mode": "nighttime"}, "Asia/Dhaka", day_dt)
+
+
+def test_weapon_and_rapid_approach_threat_detection():
+    tracker = CameraTracker()
+    evaluator = SecurityRuleEvaluator()
+    knife_det = RawDetection(
+        class_id=43,
+        class_name="knife",
+        confidence=0.72,
+        bbox_xyxy=(0.4, 0.4, 0.46, 0.52),
+        bbox_px=(0, 0, 50, 50),
+    )
+    triggers_all = []
+    for idx, x in enumerate([0.1, 0.18, 0.26, 0.34]):
+        trks = tracker.update(
+            [_det("person", 0.88, (x, 0.3, x + 0.18, 0.7)), knife_det],
+            now_ts=float(idx + 1),
+        )
+        triggers_all.extend(evaluator.evaluate(1, trks, [], [], 0.40, 0.0008, now_ts=float(idx + 1)))
+
+    types = {t.event_type for t in triggers_all}
+    assert "weapon_detected" in types
+    assert "rapid_approach" in types

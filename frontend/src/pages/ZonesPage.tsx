@@ -87,7 +87,7 @@ export function ZonesPage() {
             setSelectedCamId(Number(e.target.value));
             setDraftPoints([]);
           }}
-          className="px-3 py-2 rounded-lg bg-[#0b1120] border border-slate-700 text-xs text-white"
+          className="px-3 py-2 rounded-lg bg-zinc-950 border border-slate-700 text-xs text-white"
         >
           {cameras.map((c) => (
             <option key={c.id} value={c.id}>
@@ -98,28 +98,29 @@ export function ZonesPage() {
       </div>
 
       {!activeCamId ? (
-        <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-10 text-center text-sm text-slate-400">
+        <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-10 text-center text-sm text-slate-400">
           Add a camera first to configure detection zones.
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* Interactive Canvas/SVG */}
-          <div className="lg:col-span-2 bg-[#0b1120] border border-slate-800 rounded-xl p-4 space-y-3">
-            <div className="relative aspect-video bg-slate-950 rounded-lg overflow-hidden border border-slate-800">
-              <img
-                src={withAuthTokenUrl(`/api/v1/streams/${activeCamId}/snapshot`)}
-                alt="Camera frame"
-                className="w-full h-full object-contain select-none"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).style.opacity = "0.1";
-                }}
-              />
-              <svg
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
-                onClick={handleSvgClick}
-                className="absolute inset-0 w-full h-full cursor-crosshair"
-              >
+          <div className="lg:col-span-2 bg-zinc-950 border border-zinc-800/90 rounded-xl p-4 space-y-3">
+            <div className="bg-slate-950 rounded-lg overflow-hidden border border-zinc-800/90 flex items-center justify-center">
+              <div className="relative inline-block max-w-full">
+                <img
+                  src={withAuthTokenUrl(`/api/v1/streams/${activeCamId}/snapshot`)}
+                  alt="Camera frame"
+                  className="block max-w-full max-h-[65vh] w-auto h-auto select-none"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.opacity = "0.1";
+                  }}
+                />
+                <svg
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  onClick={handleSvgClick}
+                  className="absolute inset-0 w-full h-full cursor-crosshair"
+                >
                 {zones.map((z) => {
                   const pts = z.points.map((p) => `${p.x * 100},${p.y * 100}`).join(" ");
                   if (z.shape_type === "line" && z.points.length >= 2) {
@@ -160,7 +161,8 @@ export function ZonesPage() {
                     ))}
                   </>
                 )}
-              </svg>
+                </svg>
+              </div>
             </div>
             <div className="flex items-center justify-between text-xs text-slate-400">
               <span>Draft vertices: {draftPoints.length}</span>
@@ -172,14 +174,14 @@ export function ZonesPage() {
 
           {/* Zone Controls & Saved Zones */}
           <div className="space-y-4">
-            <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-4 space-y-3 text-xs">
+            <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-4 space-y-3 text-xs">
               <h2 className="text-sm font-semibold text-white">New Zone / Mask</h2>
               <div>
                 <label className="block text-slate-400 mb-1">Zone Name</label>
                 <input
                   value={zoneName}
                   onChange={(e) => setZoneName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -192,7 +194,7 @@ export function ZonesPage() {
                       setZoneType(val);
                       if (val === "line") setShapeType("line");
                     }}
-                    className="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"
+                    className="w-full px-2.5 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white"
                   >
                     <option value="intrusion">Intrusion Zone</option>
                     <option value="line">Line Crossing</option>
@@ -209,7 +211,7 @@ export function ZonesPage() {
                       setShapeType(e.target.value as typeof shapeType);
                       setDraftPoints([]);
                     }}
-                    className="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"
+                    className="w-full px-2.5 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white"
                   >
                     <option value="polygon">Polygon</option>
                     <option value="rectangle">Rectangle (2 clicks)</option>
@@ -223,7 +225,7 @@ export function ZonesPage() {
                   <select
                     value={direction}
                     onChange={(e) => setDirection(e.target.value as typeof direction)}
-                    className="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"
+                    className="w-full px-2.5 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white"
                   >
                     <option value="both">Both Directions</option>
                     <option value="a_to_b">A → B Only</option>
@@ -236,7 +238,7 @@ export function ZonesPage() {
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value as typeof priority)}
-                  className="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"
+                  className="w-full px-2.5 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white"
                 >
                   <option value="critical">Critical</option>
                   <option value="high">High</option>
@@ -253,10 +255,10 @@ export function ZonesPage() {
               </button>
             </div>
 
-            <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-4 space-y-2">
+            <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-4 space-y-2">
               <h3 className="text-sm font-semibold text-white">Configured Zones ({zones.length})</h3>
               {zones.map((z) => (
-                <div key={z.id} className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between text-xs">
+                <div key={z.id} className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800/90 flex items-center justify-between text-xs">
                   <div>
                     <div className="font-medium text-white">{z.name}</div>
                     <div className="text-slate-400">

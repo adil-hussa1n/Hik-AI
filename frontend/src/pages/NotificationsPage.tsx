@@ -98,7 +98,7 @@ export function NotificationsPage() {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <form onSubmit={handleSubmit} className="bg-[#0b1120] border border-slate-800 rounded-xl p-5 space-y-4 text-xs">
+        <form onSubmit={handleSubmit} className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-5 space-y-4 text-xs">
           <h2 className="text-sm font-semibold text-white">Add / Update Notification Channel</h2>
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -106,7 +106,7 @@ export function NotificationsPage() {
               <select
                 value={channel}
                 onChange={(e) => setChannel(e.target.value as typeof channel)}
-                className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white"
               >
                 <option value="telegram">Telegram Bot API</option>
                 <option value="windows_toast">Windows Desktop Toast</option>
@@ -120,7 +120,7 @@ export function NotificationsPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white"
               />
             </div>
             {channel === "telegram" && (
@@ -131,7 +131,7 @@ export function NotificationsPage() {
                     value={chatId}
                     onChange={(e) => setChatId(e.target.value)}
                     placeholder="e.g. 123456789"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white"
                   />
                 </div>
                 <div>
@@ -141,7 +141,7 @@ export function NotificationsPage() {
                     value={secretToken}
                     onChange={(e) => setSecretToken(e.target.value)}
                     placeholder="123456:ABC-DEF..."
-                    className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white"
                   />
                 </div>
               </>
@@ -152,7 +152,7 @@ export function NotificationsPage() {
                 type="number"
                 value={cooldown}
                 onChange={(e) => setCooldown(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white"
               />
             </div>
             <div>
@@ -160,7 +160,7 @@ export function NotificationsPage() {
               <select
                 value={minSeverity}
                 onChange={(e) => setMinSeverity(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white"
               >
                 <option value="low">Low</option>
                 <option value="medium">Medium</option>
@@ -182,10 +182,10 @@ export function NotificationsPage() {
           </button>
         </form>
 
-        <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-5 space-y-3">
+        <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-5 space-y-3">
           <h2 className="text-sm font-semibold text-white">Configured Channels ({configs.length})</h2>
           {configs.map((c) => (
-            <div key={c.id} className="p-3 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between text-xs">
+            <div key={c.id} className="p-3 rounded-lg bg-zinc-900 border border-zinc-800/90 flex items-center justify-between text-xs">
               <div>
                 <div className="font-semibold text-white">{c.name}</div>
                 <div className="text-slate-400">
@@ -204,7 +204,7 @@ export function NotificationsPage() {
           <h3 className="text-sm font-semibold text-white pt-3">Recent Deliveries</h3>
           <div className="space-y-1.5 max-h-48 overflow-y-auto text-xs">
             {deliveries.map((d) => (
-              <div key={d.id} className="flex justify-between p-2 rounded bg-slate-900/60 text-slate-300">
+              <div key={d.id} className="flex justify-between p-2 rounded bg-zinc-900/60 text-slate-300">
                 <span>
                   {d.channel} ({d.status})
                 </span>

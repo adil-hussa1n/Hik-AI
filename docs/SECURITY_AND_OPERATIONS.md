@@ -1,4 +1,4 @@
-# HIK-AI â€” Security, Privacy & Continuous Operations Guide
+# HIK-AI - Security, Privacy & Continuous Operations Guide
 
 ## 1. Security Architecture
 

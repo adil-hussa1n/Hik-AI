@@ -1,4 +1,4 @@
-# HIK-AI â€” Implementation Roadmap & Progress Tracker
+# HIK-AI - Implementation Roadmap & Progress Tracker
 
 ## Phase Status Overview
 

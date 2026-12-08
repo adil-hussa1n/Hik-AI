@@ -1,4 +1,4 @@
-# HIK-AI â€” Interactive Credential-Safe Hikvision RTSP Connection Tester
+# HIK-AI - Interactive Credential-Safe Hikvision RTSP Connection Tester
 param(
     [Parameter(Mandatory=$true)][string]$IpAddress,
     [int]$RtspPort = 554,

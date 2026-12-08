@@ -1,4 +1,4 @@
-# HIK-AI â€” Known Limitations & Acceptance Checklist
+# HIK-AI - Known Limitations & Acceptance Checklist
 
 ## 1. Known Limitations & Operational Constraints
 

@@ -80,7 +80,7 @@ export function DatasetsPage() {
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        <form onSubmit={handleCreate} className="bg-[#0b1120] border border-slate-800 rounded-xl p-4 space-y-3">
+        <form onSubmit={handleCreate} className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-4 space-y-3">
           <h2 className="text-sm font-semibold text-white flex items-center gap-2">
             <Database className="w-4 h-4 text-emerald-400" /> Create Local Dataset
           </h2>
@@ -89,21 +89,21 @@ export function DatasetsPage() {
             onChange={(e) => setName(e.target.value)}
             required
             placeholder="e.g. front_gate_night_v1"
-            className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"
+            className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white"
           />
           <button type="submit" className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium">
             Create Dataset
           </button>
         </form>
 
-        <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-4 space-y-3">
+        <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-4 space-y-3">
           <h2 className="text-sm font-semibold text-white flex items-center gap-2">
             <Film className="w-4 h-4 text-sky-400" /> Extract Deduplicated Video Frames
           </h2>
           <select
             value={selectedDatasetId ?? ""}
             onChange={(e) => setSelectedDatasetId(Number(e.target.value))}
-            className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"
+            className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white"
           >
             <option value="">Select dataset...</option>
             {datasets.map((d) => (
@@ -116,7 +116,7 @@ export function DatasetsPage() {
             value={videoPath}
             onChange={(e) => setVideoPath(e.target.value)}
             placeholder="Local MP4/MKV path (e.g. f:\GITHUB\Hik-Ai\storage\recordings\clip.mp4)"
-            className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white"
+            className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white"
           />
           <button
             onClick={() => extractMutation.mutate()}
@@ -130,7 +130,7 @@ export function DatasetsPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {datasets.map((ds) => (
-          <div key={ds.id} className="bg-[#0b1120] border border-slate-800 rounded-xl p-4 text-xs space-y-2">
+          <div key={ds.id} className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-4 text-xs space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold text-white">
                 {ds.name} ({ds.version})

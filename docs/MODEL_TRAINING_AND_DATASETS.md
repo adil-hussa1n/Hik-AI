@@ -1,4 +1,4 @@
-# HIK-AI â€” Dataset Preparation, Training & Evaluation Guide
+# HIK-AI - Dataset Preparation, Training & Evaluation Guide
 
 ## 1. Official Reference Datasets
 

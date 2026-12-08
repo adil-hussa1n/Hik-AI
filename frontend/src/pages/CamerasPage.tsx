@@ -1,12 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, Plus, Radar, RefreshCw, Trash2, Video, Wifi, XCircle } from "lucide-react";
+import { CheckCircle2, Pencil, Plus, Radar, RefreshCw, Trash2, Video, Wifi, XCircle } from "lucide-react";
 import { apiFetch } from "../services/api";
 import type { Camera, ConnectionTestResult, DiscoveredDevice, NetworkInterfaceInfo } from "../types/api";
 
 export function CamerasPage() {
   const qc = useQueryClient();
   const [showWizard, setShowWizard] = useState(false);
+  const [editingCameraId, setEditingCameraId] = useState<number | null>(null);
   const [selectedCidr, setSelectedCidr] = useState("");
   const [discoveryRes, setDiscoveryRes] = useState<{ interfaces: NetworkInterfaceInfo[]; devices: DiscoveredDevice[] } | null>(
     null,
@@ -73,8 +74,32 @@ export function CamerasPage() {
   });
 
   const saveMutation = useMutation({
-    mutationFn: () =>
-      apiFetch<Camera>("/api/v1/cameras", {
+    mutationFn: () => {
+      if (editingCameraId !== null) {
+        const patchBody: Record<string, unknown> = {
+          name: form.name,
+          location: form.location,
+          ip_address: form.ip_address,
+          rtsp_port: Number(form.rtsp_port),
+          http_port: Number(form.http_port),
+          channel: Number(form.channel),
+          transport: form.transport,
+          custom_main_path: form.custom_main_path || null,
+          custom_sub_path: form.custom_sub_path || null,
+          detection_fps: Number(form.detection_fps),
+          ai_model_name: form.ai_model_name,
+          confidence_threshold: Number(form.confidence_threshold),
+          monitoring_schedule: { mode: form.monitoring_mode },
+          description: form.description,
+        };
+        if (form.password) patchBody.password = form.password;
+        if (form.username) patchBody.username = form.username;
+        return apiFetch<Camera>(`/api/v1/cameras/${editingCameraId}`, {
+          method: "PATCH",
+          body: JSON.stringify(patchBody),
+        });
+      }
+      return apiFetch<Camera>("/api/v1/cameras", {
         method: "POST",
         body: JSON.stringify({
           name: form.name,
@@ -98,10 +123,12 @@ export function CamerasPage() {
           description: form.description,
           is_enabled: true,
         }),
-      }),
+      });
+    },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["cameras"] });
       setShowWizard(false);
+      setEditingCameraId(null);
       setTestResult(null);
       setForm((f) => ({ ...f, name: "", password: "" }));
     },
@@ -143,7 +170,10 @@ export function CamerasPage() {
           </p>
         </div>
         <button
-          onClick={() => setShowWizard((v) => !v)}
+          onClick={() => {
+            setEditingCameraId(null);
+            setShowWizard((v) => !v);
+          }}
           className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium flex items-center gap-2"
         >
           <Plus className="w-4 h-4" /> Add Camera
@@ -151,7 +181,7 @@ export function CamerasPage() {
       </div>
 
       {/* Discovery Panel */}
-      <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-5 space-y-4">
+      <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-semibold text-white flex items-center gap-2">
@@ -163,7 +193,7 @@ export function CamerasPage() {
             <select
               value={selectedCidr}
               onChange={(e) => setSelectedCidr(e.target.value)}
-              className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white"
+              className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-slate-700 text-xs text-white"
             >
               <option value="">ONVIF Multicast Only</option>
               {interfaces
@@ -193,7 +223,7 @@ export function CamerasPage() {
               </div>
             ) : (
               discoveryRes.devices.map((dev) => (
-                <div key={dev.ip_address} className="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs space-y-1.5">
+                <div key={dev.ip_address} className="p-3 rounded-lg bg-zinc-900 border border-zinc-800/90 text-xs space-y-1.5">
                   <div className="font-semibold text-white">{dev.suggested_name}</div>
                   <div className="text-slate-400">
                     IP: {dev.ip_address} • Type: {dev.device_type.toUpperCase()} • {dev.discovery_method}
@@ -222,10 +252,12 @@ export function CamerasPage() {
         )}
       </div>
 
-      {/* Add Camera Wizard */}
+      {/* Add / Edit Camera Wizard */}
       {showWizard && (
-        <form onSubmit={handleSave} className="bg-[#0b1120] border border-emerald-500/30 rounded-xl p-6 space-y-5">
-          <h2 className="text-base font-semibold text-white">Add Hikvision Camera / DVR Channel</h2>
+        <form onSubmit={handleSave} className="bg-zinc-950 border border-emerald-500/30 rounded-xl p-6 space-y-5">
+          <h2 className="text-base font-semibold text-white">
+            {editingCameraId !== null ? "Edit Camera Settings" : "Add Hikvision Camera / DVR Channel"}
+          </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
             <Field label="Camera Name *" value={form.name} onChange={(v) => setForm({ ...form, name: v })} required placeholder="Front Gate" />
@@ -280,7 +312,7 @@ export function CamerasPage() {
             <Field label="Custom Substream Path (optional)" value={form.custom_sub_path} onChange={(v) => setForm({ ...form, custom_sub_path: v })} placeholder={`/Streaming/Channels/${previewSubChannel}`} />
           </div>
 
-          <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-400">
+          <div className="p-3 rounded-lg bg-zinc-900 border border-zinc-800/90 text-xs text-slate-400">
             Generated Paths — Main: <code>/Streaming/Channels/{previewMainChannel}</code> • Substream (AI):{" "}
             <code>{form.custom_sub_path || `/Streaming/Channels/${previewSubChannel}`}</code>
           </div>
@@ -345,7 +377,7 @@ export function CamerasPage() {
       {/* Existing Cameras List */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {cameras.map((cam) => (
-          <div key={cam.id} className="bg-[#0b1120] border border-slate-800 rounded-xl p-4 space-y-3">
+          <div key={cam.id} className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-4 space-y-3">
             <div className="flex items-start justify-between">
               <div>
                 <div className="flex items-center gap-2">
@@ -366,11 +398,40 @@ export function CamerasPage() {
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800/90 text-xs">
               <div className="text-slate-400">
                 {cam.ai_model_name} • {cam.detection_fps} FPS • Conf {Math.round(cam.confidence_threshold * 100)}%
               </div>
               <div className="flex items-center gap-2">
+                <button
+                  onClick={() => {
+                    setEditingCameraId(cam.id);
+                    setTestResult(null);
+                    setForm((f) => ({
+                      ...f,
+                      name: cam.name,
+                      location: cam.location || "",
+                      manufacturer: cam.manufacturer,
+                      device_type: cam.device_type,
+                      ip_address: cam.ip_address,
+                      rtsp_port: cam.rtsp_port,
+                      http_port: cam.http_port,
+                      channel: cam.channel,
+                      transport: cam.transport,
+                      password: "",
+                      detection_fps: cam.detection_fps,
+                      ai_model_name: cam.ai_model_name,
+                      confidence_threshold: cam.confidence_threshold,
+                      monitoring_mode: cam.monitoring_schedule?.mode || "always",
+                      description: cam.description || "",
+                    }));
+                    setShowWizard(true);
+                  }}
+                  className="p-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200"
+                  title="Edit Camera"
+                >
+                  <Pencil className="w-3.5 h-3.5" />
+                </button>
                 <button
                   onClick={() => toggleCamera(cam)}
                   className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200"
@@ -427,7 +488,7 @@ function Field({
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-emerald-500"
+        className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white focus:outline-none focus:border-emerald-500"
       />
     </div>
   );
@@ -450,7 +511,7 @@ function SelectField({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-emerald-500"
+        className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-slate-700 text-white focus:outline-none focus:border-emerald-500"
       >
         {options.map(([val, text]) => (
           <option key={val} value={val}>

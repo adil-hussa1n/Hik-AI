@@ -423,7 +423,7 @@ async def test_notification(
         secret_token = sec.password if sec else ""
 
     text = (
-        "HIK-AI â€” TEST NOTIFICATION\n\n"
+        "HIK-AI - TEST NOTIFICATION\n\n"
         f"Channel: {cfg.name}\n"
         "Status: Notification delivery test successful."
     )

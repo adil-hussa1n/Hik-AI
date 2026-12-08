@@ -1,4 +1,4 @@
-# HIK-AI â€” Database & Config Backup
+# HIK-AI - Database & Config Backup
 $RootDir = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $PyExe = Join-Path $RootDir ".venv\Scripts\python.exe"
 

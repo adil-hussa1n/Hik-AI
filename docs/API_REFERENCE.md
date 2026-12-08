@@ -1,4 +1,4 @@
-# HIK-AI â€” REST & WebSocket API Reference
+# HIK-AI - REST & WebSocket API Reference
 
 Interactive OpenAPI documentation is automatically served at `http://127.0.0.1:8000/docs` when the backend is running.
 

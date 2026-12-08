@@ -1,4 +1,4 @@
-# HIK-AI â€” Start Backend & Frontend
+# HIK-AI - Start Backend & Frontend
 $ErrorActionPreference = "Stop"
 $RootDir = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $PyExe = Join-Path $RootDir ".venv\Scripts\python.exe"

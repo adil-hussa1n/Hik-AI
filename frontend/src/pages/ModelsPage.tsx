@@ -107,7 +107,7 @@ export function ModelsPage() {
       </div>
 
       {modelData && (
-        <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-4 text-xs flex flex-wrap gap-6 text-slate-300">
+        <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-4 text-xs flex flex-wrap gap-6 text-slate-300">
           <div>
             OpenVINO:{" "}
             <strong className="text-emerald-400">
@@ -127,7 +127,7 @@ export function ModelsPage() {
           <div
             key={m.id}
             className={`p-4 rounded-xl border text-xs space-y-2 ${
-              m.is_active ? "bg-emerald-500/10 border-emerald-500/40" : "bg-[#0b1120] border-slate-800"
+              m.is_active ? "bg-emerald-500/10 border-emerald-500/40" : "bg-zinc-950 border-zinc-800/90"
             }`}
           >
             <div className="flex items-center justify-between">
@@ -150,14 +150,14 @@ export function ModelsPage() {
       </div>
 
       {/* Benchmark Runner & Table */}
-      <div className="bg-[#0b1120] border border-slate-800 rounded-xl p-5 space-y-4">
+      <div className="bg-zinc-950 border border-zinc-800/90 rounded-xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-sm font-semibold text-white">Run Live Hardware Benchmark</h2>
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <select
               value={benchModel}
               onChange={(e) => setBenchModel(e.target.value)}
-              className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white"
+              className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-slate-700 text-white"
             >
               <option value="yolo26n">yolo26n</option>
               <option value="yolo26s">yolo26s</option>
@@ -166,7 +166,7 @@ export function ModelsPage() {
             <select
               value={benchBackend}
               onChange={(e) => setBenchBackend(e.target.value as typeof benchBackend)}
-              className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white"
+              className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-slate-700 text-white"
             >
               <option value="openvino">OpenVINO</option>
               <option value="onnx">ONNX Runtime</option>
@@ -175,7 +175,7 @@ export function ModelsPage() {
             <select
               value={benchDevice}
               onChange={(e) => setBenchDevice(e.target.value)}
-              className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white"
+              className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-slate-700 text-white"
             >
               <option value="AUTO">AUTO</option>
               <option value="intel:gpu">intel:gpu (Iris Xe)</option>
@@ -195,7 +195,7 @@ export function ModelsPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
-            <thead className="text-slate-400 border-b border-slate-800">
+            <thead className="text-slate-400 border-b border-zinc-800/90">
               <tr>
                 <th className="py-2 pr-3">Model</th>
                 <th className="py-2 pr-3">Backend</th>

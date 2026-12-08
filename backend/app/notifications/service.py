@@ -35,7 +35,7 @@ def format_security_alert_message(
     """Format human-readable security alert matching HIK-AI specification."""
     local_time = occurred_at.astimezone(ZoneInfo(timezone)).strftime("%I:%M %p (%d %b)")
     lines = [
-        "HIK-AI â€” SECURITY ALERT",
+        "HIK-AI - SECURITY ALERT",
         "",
         f"Event: {event_type.replace('_', ' ').title()}",
         f"Camera: {camera_name}",
