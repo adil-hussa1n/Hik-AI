@@ -21,10 +21,17 @@ SECURITY_CLASS_MAP: dict[int, str] = {
     1: "bicycle",
     2: "car",
     3: "motorcycle",
+    5: "bus",
+    7: "truck",
     14: "bird",
     15: "cat",
     16: "dog",
+    24: "backpack",
+    26: "handbag",
+    28: "suitcase",
+    34: "baseball_bat",
     43: "knife",
+    76: "scissors",
 }
 
 BackendType = Literal["openvino", "onnx", "pytorch"]

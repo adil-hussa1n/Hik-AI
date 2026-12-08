@@ -19,7 +19,7 @@ Traditional DVR motion detection constantly triggers false alarms from insects, 
 - **Non-Invasive Hikvision Integration**: Connects via read-only RTSP (TCP/UDP, automatic channel `101`/`102`/`201`/`202` mapping, custom paths) and ONVIF WS-Discovery while keeping DVR/NVR recording independent.
 - **Intel OpenVINO Acceleration**: Runs **YOLO26** (`yolo26n`, `yolo26s`, `yolo26m`, `yolo26l`, `yolo26x`) on **Intel Iris Xe (`intel:gpu`)** and **Intel CPU (`intel:cpu`)**, with ONNX Runtime and PyTorch fallbacks.
 - **False-Alarm Suppression**: Multi-frame temporal persistence, lens-obstruction filtering, exclusion zones, privacy masks, and an uncertain-event review queue.
-- **Smart Security Rules**: Polygon intrusion zones, directional virtual line crossing (`A→B`, `B→A`, `both`), loitering dwell detection, daytime/nighttime schedules, and camera health monitoring.
+- **Smart Security & Threat Rules**: Polygon intrusion zones, directional virtual line crossing (`A->B`, `B->A`, `both`), loitering dwell detection, sharp/blunt object detection (`knife`, `baseball_bat`, `scissors`), rapid-approach & altercation motion heuristics, person-fall alerts, unattended bag/package detection, lightweight fire/smoke flicker & plume heuristics, daytime/nighttime schedules, and camera health monitoring.
 - **Security & Privacy First**:
   - Camera passwords stored in **Windows Credential Manager** (`keyring`), never in SQLite or logs.
   - Argon2id authentication, RBAC, login rate limiting, and automatic secret redaction.

@@ -30,8 +30,8 @@ from app.database.session import AsyncSessionLocal
 from app.evidence.recorder import save_event_snapshots, write_mp4_clip
 from app.inference.engine import inference_registry
 from app.notifications.service import format_security_alert_message, notification_dispatcher
-from app.rules.engine import SecurityRuleEvaluator
-from app.rules.false_alarm import apply_privacy_masks
+from app.rules.engine import RuleTrigger, SecurityRuleEvaluator
+from app.rules.false_alarm import apply_privacy_masks, detect_fire_smoke_heuristic
 from app.tracking.tracker import CameraTracker
 
 logger = logging.getLogger("hik_ai.streaming")
@@ -121,6 +121,10 @@ class CameraStreamWorker:
         self._rule_eval = SecurityRuleEvaluator(timezone=get_settings().timezone)
         self._last_gray_small: np.ndarray | None = None
         self._frozen_since: float | None = None
+        self._fs_prev_gray: np.ndarray | None = None
+        self._fire_hits: int = 0
+        self._smoke_hits: int = 0
+        self._last_fs_alert_ts: float = 0.0
 
     def start(self) -> None:
         if self._thread and self._thread.is_alive():
@@ -290,6 +294,44 @@ class CameraStreamWorker:
                             min_box_area_ratio=self.cfg.min_box_area_ratio,
                             now_ts=time.time(),
                         )
+                        fire_hit, smoke_hit, self._fs_prev_gray = detect_fire_smoke_heuristic(
+                            frame_bgr, self._fs_prev_gray
+                        )
+                        self._fire_hits = self._fire_hits + 1 if fire_hit else 0
+                        self._smoke_hits = self._smoke_hits + 1 if smoke_hit else 0
+                        now_fs = time.time()
+                        if self._fire_hits >= 3 and (now_fs - self._last_fs_alert_ts) >= 60.0:
+                            self._last_fs_alert_ts = now_fs
+                            triggers.append(
+                                RuleTrigger(
+                                    event_type="fire_detected",
+                                    severity="critical",
+                                    zone_id=None,
+                                    zone_name="Monitored Area",
+                                    track_id="FS-FIRE",
+                                    object_class="fire",
+                                    confidence=0.80,
+                                    duration_seconds=0.0,
+                                    is_uncertain=False,
+                                    metadata={"note": "Sustained flame-flicker heuristic triggered"},
+                                )
+                            )
+                        elif self._smoke_hits >= 4 and (now_fs - self._last_fs_alert_ts) >= 60.0:
+                            self._last_fs_alert_ts = now_fs
+                            triggers.append(
+                                RuleTrigger(
+                                    event_type="smoke_detected",
+                                    severity="high",
+                                    zone_id=None,
+                                    zone_name="Monitored Area",
+                                    track_id="FS-SMOKE",
+                                    object_class="smoke",
+                                    confidence=0.75,
+                                    duration_seconds=0.0,
+                                    is_uncertain=False,
+                                    metadata={"note": "Expanding smoke-plume heuristic triggered"},
+                                )
+                            )
                         if triggers:
                             clip_frames = list(self._ring_buffer)
                             asyncio.run_coroutine_threadsafe(

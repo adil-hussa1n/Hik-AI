@@ -255,11 +255,11 @@ class SecurityRuleEvaluator:
                     else:
                         trk.zone_enter_ts.pop(zone["id"], None)
 
-        # Objective threat heuristics: sharp-object detection, rapid approach, and close-proximity altercation
+        # Objective threat & safety heuristics: sharp/blunt objects, unattended bags, person fall, rapid approach, altercation
         person_tracks = [t for t in tracks if t.class_name == "person" and t.hits >= 3 and t.confidence >= camera_conf]
         for trk in tracks:
-            if trk.class_name == "knife" and trk.hits >= 2 and trk.confidence >= max(0.42, camera_conf):
-                if self._can_fire(camera_id, "threat:knife", trk.track_id, 30, now_ts):
+            if trk.class_name in {"knife", "baseball_bat", "scissors"} and trk.hits >= 2 and trk.confidence >= max(0.42, camera_conf):
+                if self._can_fire(camera_id, f"threat:{trk.class_name}", trk.track_id, 30, now_ts):
                     triggers.append(
                         RuleTrigger(
                             event_type="weapon_detected",
@@ -267,11 +267,47 @@ class SecurityRuleEvaluator:
                             zone_id=None,
                             zone_name="Monitored Area",
                             track_id=trk.track_id,
-                            object_class="knife",
+                            object_class=trk.class_name,
                             confidence=trk.confidence,
                             duration_seconds=round(trk.age_seconds, 1),
                             is_uncertain=False,
-                            metadata={"note": "Sharp object / knife-like item detected; verify immediately"},
+                            metadata={"note": f"{trk.class_name} detected; verify immediately"},
+                        )
+                    )
+            elif trk.class_name in {"backpack", "handbag", "suitcase"} and trk.hits >= 4 and trk.age_seconds >= 20.0:
+                if self._can_fire(camera_id, "safety:unattended_object", trk.track_id, 60, now_ts):
+                    triggers.append(
+                        RuleTrigger(
+                            event_type="unattended_object",
+                            severity="medium",
+                            zone_id=None,
+                            zone_name="Monitored Area",
+                            track_id=trk.track_id,
+                            object_class=trk.class_name,
+                            confidence=trk.confidence,
+                            duration_seconds=round(trk.age_seconds, 1),
+                            is_uncertain=False,
+                            metadata={"note": f"Unattended {trk.class_name} stationary for {trk.age_seconds:.0f}s"},
+                        )
+                    )
+
+        for trk in person_tracks:
+            x1, y1, x2, y2 = trk.bbox_xyxy
+            bw, bh = max(1e-4, x2 - x1), max(1e-4, y2 - y1)
+            if trk.hits >= 4 and (bw / bh) >= 1.35 and y2 >= 0.45:
+                if self._can_fire(camera_id, "safety:person_fall", trk.track_id, 45, now_ts):
+                    triggers.append(
+                        RuleTrigger(
+                            event_type="person_fall",
+                            severity="high",
+                            zone_id=None,
+                            zone_name="Monitored Area",
+                            track_id=trk.track_id,
+                            object_class="person",
+                            confidence=trk.confidence,
+                            duration_seconds=round(trk.age_seconds, 1),
+                            is_uncertain=False,
+                            metadata={"aspect_ratio": round(bw / bh, 2)},
                         )
                     )
 

@@ -102,3 +102,28 @@ def evaluate_false_alarm_filters(
         return FilterDecision(accepted=True, is_uncertain=True, reason="uncertain_person_queue")
 
     return FilterDecision(accepted=False, is_uncertain=False, reason="below_confidence_threshold")
+
+
+def detect_fire_smoke_heuristic(
+    frame_bgr: np.ndarray,
+    prev_gray_small: np.ndarray | None,
+) -> tuple[bool, bool, np.ndarray]:
+    """Lightweight HSV + flicker/motion heuristic for fire and smoke (<0.5ms on 160x90)."""
+    small = cv2.resize(frame_bgr, (160, 90), interpolation=cv2.INTER_AREA)
+    gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
+    if prev_gray_small is None or prev_gray_small.shape != gray.shape:
+        return False, False, gray
+
+    motion = cv2.absdiff(gray, prev_gray_small) > 14
+    hsv = cv2.cvtColor(small, cv2.COLOR_BGR2HSV)
+    h, s, v = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
+
+    # Flame: bright saturated red/orange/yellow + active flicker
+    flame_mask = ((h <= 22) | (h >= 170)) & (s >= 150) & (v >= 200) & motion
+    fire_ratio = float(np.mean(flame_mask))
+
+    # Smoke: moving low-saturation gray/white plume
+    smoke_mask = (s <= 45) & (v >= 110) & (v <= 225) & motion
+    smoke_ratio = float(np.mean(smoke_mask))
+
+    return fire_ratio >= 0.008, smoke_ratio >= 0.045, gray

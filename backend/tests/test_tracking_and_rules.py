@@ -172,3 +172,38 @@ def test_weapon_and_rapid_approach_threat_detection():
     types = {t.event_type for t in triggers_all}
     assert "weapon_detected" in types
     assert "rapid_approach" in types
+
+
+def test_person_fall_and_unattended_object():
+    tracker = CameraTracker()
+    evaluator = SecurityRuleEvaluator()
+    bag_det = RawDetection(
+        class_id=24,
+        class_name="backpack",
+        confidence=0.80,
+        bbox_xyxy=(0.2, 0.5, 0.3, 0.65),
+        bbox_px=(0, 0, 50, 50),
+    )
+    triggers_all = []
+    for ts in [0.0, 5.0, 10.0, 22.0]:
+        trks = tracker.update(
+            [_det("person", 0.85, (0.4, 0.55, 0.72, 0.75)), bag_det],
+            now_ts=ts,
+        )
+        triggers_all.extend(evaluator.evaluate(1, trks, [], [], 0.40, 0.0008, now_ts=ts))
+
+    types = {t.event_type for t in triggers_all}
+    assert "person_fall" in types
+    assert "unattended_object" in types
+
+
+def test_fire_smoke_heuristic():
+    from app.rules.false_alarm import detect_fire_smoke_heuristic
+
+    dark = np.zeros((180, 320, 3), dtype=np.uint8)
+    _, _, g0 = detect_fire_smoke_heuristic(dark, None)
+    flame = dark.copy()
+    flame[40:100, 100:180] = (0, 110, 255)  # Bright orange/red BGR
+    fire, smoke, _ = detect_fire_smoke_heuristic(flame, g0)
+    assert fire is True
+    assert smoke is False
