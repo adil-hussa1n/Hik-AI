@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-[#070b14] text-slate-100 font-sans;
+    @apply bg-black text-zinc-100 font-sans;
   }
 }
 
@@ -13,9 +13,9 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b1120;
+  background: #09090b;
 }
 ::-webkit-scrollbar-thumb {
-  background: #273449;
+  background: #27272a;
   border-radius: 9999px;
 }

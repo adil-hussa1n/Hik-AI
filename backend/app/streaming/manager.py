@@ -114,7 +114,10 @@ class CameraStreamWorker:
 
         # Bounded circular pre-event buffer (~40 frames = ~5s at 8fps sampled)
         self._ring_buffer: deque[np.ndarray] = deque(maxlen=40)
-        self._tracker = CameraTracker()
+        self._tracker = CameraTracker(
+            high_conf_thresh=0.22,
+            low_conf_thresh=0.15,
+        )
         self._rule_eval = SecurityRuleEvaluator(timezone=get_settings().timezone)
         self._last_gray_small: np.ndarray | None = None
         self._frozen_since: float | None = None
@@ -274,6 +277,8 @@ class CameraStreamWorker:
                                 "age_seconds": round(t.age_seconds, 1),
                             }
                             for t in tracks
+                            if (t.class_name == "person" and t.confidence >= self.cfg.confidence_threshold)
+                            or (t.class_name != "person" and t.confidence >= 0.22)
                         ]
 
                         triggers = self._rule_eval.evaluate(

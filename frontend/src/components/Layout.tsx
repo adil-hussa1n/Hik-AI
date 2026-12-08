@@ -48,12 +48,12 @@ export function Layout() {
   const recentAlerts = useLiveStore((s) => s.recentAlerts);
 
   return (
-    <div className="min-h-screen flex bg-[#070b14] text-slate-100">
+    <div className="h-screen overflow-hidden flex bg-black text-zinc-100">
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#0b1120] border-r border-slate-800/80 transform transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 h-screen bg-[#09090b] border-r border-zinc-800/80 transform transition-transform duration-200 lg:static lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
-        } flex flex-col`}
+        } flex flex-col shrink-0`}
       >
         <div className="h-16 px-5 flex items-center justify-between border-b border-slate-800/80">
           <div className="flex items-center gap-2.5">
@@ -111,8 +111,8 @@ export function Layout() {
       </aside>
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-14 border-b border-slate-800/80 bg-[#0b1120]/70 backdrop-blur px-4 lg:px-6 flex items-center justify-between">
+      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+        <header className="h-14 shrink-0 border-b border-zinc-800/80 bg-[#09090b]/80 backdrop-blur px-4 lg:px-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button onClick={() => setMobileOpen(true)} className="lg:hidden text-slate-300 hover:text-white">
               <Menu className="w-5 h-5" />
