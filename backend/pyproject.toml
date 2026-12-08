@@ -1,0 +1,18 @@
+[project]
+name = "hik-ai-backend"
+version = "0.1.0"
+description = "Hik-AI local-first CCTV surveillance backend and AI pipeline"
+requires-python = ">=3.12,<3.14"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008"]

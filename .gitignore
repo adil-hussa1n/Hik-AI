@@ -1,0 +1,50 @@
+# Environments & caches
+.venv/
+venv/
+.cache/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+playwright-report/
+test-results/
+
+# Secrets & local config
+.env
+.env.local
+configs/secrets.*
+*.key
+*.pem
+
+# Databases & logs
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+storage/logs/
+*.log
+
+# Private CCTV evidence, datasets & large model weights
+storage/snapshots/*
+!storage/snapshots/.gitkeep
+storage/recordings/*
+!storage/recordings/.gitkeep
+storage/exports/*
+!storage/exports/.gitkeep
+datasets/*
+!datasets/.gitkeep
+ai/models/*.pt
+ai/models/*.onnx
+ai/models/*_openvino_model/
+ai/models/runs/
+*.mp4
+*.mkv
+*.avi
+*.mov

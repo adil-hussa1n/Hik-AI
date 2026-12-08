@@ -1,0 +1,44 @@
+# Core Web & API
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+pydantic-settings==2.7.0
+python-multipart==0.0.19
+httpx==0.28.1
+
+# Database & Migrations
+sqlalchemy==2.0.36
+alembic==1.14.0
+aiosqlite==0.20.0
+
+# Security & Credentials
+argon2-cffi==23.1.0
+pyjwt==2.10.1
+keyring==25.5.0
+cryptography==44.0.0
+
+# Video & Streaming
+av==13.1.0
+opencv-python==4.10.0.84
+imageio-ffmpeg==0.5.1
+pillow==11.0.0
+
+# AI & Tracking
+ultralytics>=8.4.57
+torch>=2.5.1
+torchvision>=0.20.1
+openvino>=2025.0.0
+onnx>=1.17.0
+onnxruntime>=1.20.1
+numpy>=1.26.4,<2.3.0
+scipy>=1.14.1
+
+# Monitoring, Notifications & Integration
+psutil==6.1.0
+paho-mqtt==2.1.0
+winotify==1.1.0; sys_platform == "win32"
+
+# Testing & Linting
+pytest==8.3.4
+pytest-asyncio==0.24.0
+ruff==0.8.3
