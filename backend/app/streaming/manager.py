@@ -96,6 +96,9 @@ class CameraStreamWorker:
         self._stop_event = threading.Event()
         self._thread: threading.Thread | None = None
         self._frame_lock = threading.Lock()
+        self._ai_lock = threading.Lock()
+        self._pending_ai_frame: np.ndarray | None = None
+        self._ai_thread: threading.Thread | None = None
         self._main_frame: tuple[float, np.ndarray] | None = None
 
         self.latest_jpeg: bytes | None = None
@@ -135,12 +138,20 @@ class CameraStreamWorker:
             name=f"cam-worker-{self.cfg.camera_id}",
             daemon=True,
         )
+        self._ai_thread = threading.Thread(
+            target=self._ai_loop,
+            name=f"cam-ai-{self.cfg.camera_id}",
+            daemon=True,
+        )
         self._thread.start()
+        self._ai_thread.start()
 
     def stop(self) -> None:
         self._stop_event.set()
         if self._thread and self._thread.is_alive():
             self._thread.join(timeout=4.0)
+        if self._ai_thread and self._ai_thread.is_alive():
+            self._ai_thread.join(timeout=4.0)
 
     def get_snapshot_state(self) -> dict:
         return {
@@ -376,6 +387,116 @@ class CameraStreamWorker:
                 backoff = min(30.0, backoff * 1.5)
 
         self.status = "stopped"
+
+    def _ai_loop(self) -> None:
+        """Run AI inference asynchronously on latest frame without blocking RTSP decoding."""
+        settings = get_settings()
+        runner = inference_registry.get_or_create(
+            model_name=self.cfg.model_name,
+            backend=settings.default_inference_backend,  # type: ignore[arg-type]
+            device=settings.default_device,
+            imgsz=settings.default_imgsz,
+            load_now=True,
+        )
+        while not self._stop_event.is_set():
+            frame_bgr: np.ndarray | None = None
+            with self._ai_lock:
+                if self._pending_ai_frame is not None:
+                    frame_bgr = self._pending_ai_frame
+                    self._pending_ai_frame = None
+            if frame_bgr is None:
+                self._stop_event.wait(0.03)
+                continue
+
+            try:
+                self._check_frozen_and_degraded(frame_bgr, time.time())
+                out = runner.predict(
+                    frame_bgr,
+                    conf_threshold=max(0.18, self.cfg.confidence_threshold - 0.16),
+                )
+                self.inference_latency_ms = out.latency_ms
+                tracks = self._tracker.update(out.detections, now_ts=time.time())
+                self.active_person_count = sum(1 for t in tracks if t.class_name == "person")
+                self.latest_tracks = [
+                    {
+                        "track_id": t.track_id,
+                        "class_name": t.class_name,
+                        "confidence": round(t.confidence, 3),
+                        "bbox_xyxy": [round(v, 4) for v in t.bbox_xyxy],
+                        "hits": t.hits,
+                        "age_seconds": round(t.age_seconds, 1),
+                    }
+                    for t in tracks
+                    if (t.class_name == "person" and t.confidence >= self.cfg.confidence_threshold)
+                    or (t.class_name != "person" and t.confidence >= 0.22)
+                ]
+
+                triggers = self._rule_eval.evaluate(
+                    camera_id=self.cfg.camera_id,
+                    tracks=tracks,
+                    zones=self.cfg.zones,
+                    rules=self.cfg.rules,
+                    camera_conf=self.cfg.confidence_threshold,
+                    min_box_area_ratio=self.cfg.min_box_area_ratio,
+                    now_ts=time.time(),
+                )
+                fire_hit, smoke_hit, self._fs_prev_gray = detect_fire_smoke_heuristic(
+                    frame_bgr, self._fs_prev_gray
+                )
+                self._fire_hits = self._fire_hits + 1 if fire_hit else 0
+                self._smoke_hits = self._smoke_hits + 1 if smoke_hit else 0
+                now_fs = time.time()
+                if self._fire_hits >= 3 and (now_fs - self._last_fs_alert_ts) >= 60.0:
+                    self._last_fs_alert_ts = now_fs
+                    triggers.append(
+                        RuleTrigger(
+                            event_type="fire_detected",
+                            severity="critical",
+                            zone_id=None,
+                            zone_name="Monitored Area",
+                            track_id="FS-FIRE",
+                            object_class="fire",
+                            confidence=0.80,
+                            duration_seconds=0.0,
+                            is_uncertain=False,
+                            metadata={"note": "Sustained flame-flicker heuristic triggered"},
+                        )
+                    )
+                elif self._smoke_hits >= 4 and (now_fs - self._last_fs_alert_ts) >= 60.0:
+                    self._last_fs_alert_ts = now_fs
+                    triggers.append(
+                        RuleTrigger(
+                            event_type="smoke_detected",
+                            severity="high",
+                            zone_id=None,
+                            zone_name="Monitored Area",
+                            track_id="FS-SMOKE",
+                            object_class="smoke",
+                            confidence=0.75,
+                            duration_seconds=0.0,
+                            is_uncertain=False,
+                            metadata={"note": "Expanding smoke-plume heuristic triggered"},
+                        )
+                    )
+                if triggers:
+                    clip_frames = list(self._ring_buffer)
+                    asyncio.run_coroutine_threadsafe(
+                        self._persist_triggers(
+                            triggers=triggers,
+                            frame_bgr=frame_bgr,
+                            tracks_payload=self.latest_tracks,
+                            clip_frames=clip_frames,
+                            model_version=f"{out.model_name}:{out.backend}:{out.device}",
+                        ),
+                        self._loop,
+                    )
+
+                asyncio.run_coroutine_threadsafe(
+                    ws_hub.broadcast({"type": "detections", "data": self.get_snapshot_state()}),
+                    self._loop,
+                )
+            except Exception as exc:
+                logger.debug("AI loop error on cam %s: %s", self.cfg.camera_id, exc)
 
     async def _record_health(self) -> None:
         try:

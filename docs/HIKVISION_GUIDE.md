@@ -1,6 +1,6 @@
-# Hikvision DVR/NVR & Camera Integration Guide
+# Hikvision & Universal RTSP/ONVIF Camera Guide
 
-HIK-AI operates strictly as a **read-only RTSP consumer**. Your existing Hikvision DVR/NVR continues recording to its internal hard drive independently.
+Hik-AI operates strictly as a **read-only RTSP consumer** and works with **any ONVIF or RTSP-compatible camera, DVR, or NVR** (Hikvision, Dahua, Reolink, TP-Link Tapo, Ezviz, Imou, Uniview, etc.). Your existing DVR/NVR continues recording to its internal hard drive independently.
 
 ## 1. Finding Your Hikvision DVR/NVR IP Address
 

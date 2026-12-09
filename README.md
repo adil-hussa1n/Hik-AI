@@ -16,7 +16,7 @@ Traditional DVR motion detection constantly triggers false alarms from insects, 
 
 ## Key Features
 
-- **Non-Invasive Hikvision Integration**: Connects via read-only RTSP (TCP/UDP, automatic channel `101`/`102`/`201`/`202` mapping, custom paths) and ONVIF WS-Discovery while keeping DVR/NVR recording independent.
+- **Universal RTSP & ONVIF Support (Hikvision-Ready)**: Works with **any ONVIF or RTSP-compatible camera, DVR, or NVR** (Hikvision, Dahua, Reolink, TP-Link Tapo, Ezviz, Imou, Uniview, etc.) with automatic Hikvision channel (`101`/`102`/`201`/`202`) mapping and custom RTSP path support, keeping DVR/NVR recording independent.
 - **Intel OpenVINO Acceleration**: Runs **YOLO26** (`yolo26n`, `yolo26s`, `yolo26m`, `yolo26l`, `yolo26x`) on **Intel Iris Xe (`intel:gpu`)** and **Intel CPU (`intel:cpu`)**, with ONNX Runtime and PyTorch fallbacks.
 - **False-Alarm Suppression**: Multi-frame temporal persistence, lens-obstruction filtering, exclusion zones, privacy masks, and an uncertain-event review queue.
 - **Smart Security & Threat Rules**: Polygon intrusion zones, directional virtual line crossing (`A->B`, `B->A`, `both`), loitering dwell detection, sharp/blunt object detection (`knife`, `baseball_bat`, `scissors`), rapid-approach & altercation motion heuristics, person-fall alerts, unattended bag/package detection, lightweight fire/smoke flicker & plume heuristics, daytime/nighttime schedules, and camera health monitoring.

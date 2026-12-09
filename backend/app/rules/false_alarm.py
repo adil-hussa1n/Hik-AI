@@ -126,4 +126,4 @@ def detect_fire_smoke_heuristic(
     smoke_mask = (s <= 45) & (v >= 110) & (v <= 225) & motion
     smoke_ratio = float(np.mean(smoke_mask))
 
-    return fire_ratio >= 0.008, smoke_ratio >= 0.045, gray
+    return fire_ratio >= 0.002, smoke_ratio >= 0.03, gray
