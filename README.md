@@ -78,6 +78,9 @@ This creates `.venv`, installs Python & Node dependencies, generates `.env` with
 3. Enter your DVR/NVR IP (e.g. `192.168.0.171`), channel (`1`, `2`, ...), username, and password (stored in Windows Credential Manager).
 4. Click **Test Connection & Live Preview**, then **Save Camera**.
 
+### Optional: Android Mobile App (`mobile_flutter/`)
+See [mobile_flutter/README.md](mobile_flutter/README.md) to build and install the Flutter Android client (supports both **Server Mode** with live AI overlays/event snapshots and **Standalone Direct-RTSP Mode**).
+
 ### Optional: Docker Deployment
 ```powershell
 cp .env.example .env
